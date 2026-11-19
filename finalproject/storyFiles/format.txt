@@ -1,0 +1,9 @@
+Levels: 5
+
+Featured enemies:
+Zombie - HP: 50 - Attack: Bite - Damage: 30
+Armored Zombie - HP: 100 - Attack: Bite - Damage: 30
+Chomper Zombie - HP: 75 - Attack: Fierce Bite - Damage: 70
+
+Boss:
+Giga Zombie - HP: 1000 - Attack: Crush - Damage: 90 - Support: Self-Heal - Amount: 60
