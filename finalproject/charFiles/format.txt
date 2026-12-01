@@ -1,0 +1,3 @@
+Knight: 500 HP, 50 Attack, Support: None
+Cleric: 300 HP, 20 Attack, Support: Heal
+test error line

@@ -1,5 +1,9 @@
+#python -m finalproject.cli intro
 #python -m finalproject.cli analyze -f finalproject\storyFiles\sample.txt
+#python -m finalproject.cli analyze -f finalproject\storyFiles\format.txt
 import argparse
+from .storycheck import (parseLevelCheck, parseEnemyCheck, parseBossCheck)
+from .charactercheck import (parseCharCheck)
 
 def build_parser():
     parser = argparse.ArgumentParser(description="Begin Game Program")
@@ -18,8 +22,32 @@ def main():
         print("Make sure it follows the format in storyFiles\\format.txt in order for it to work!")
 
     if args.command == "analyze":
-        print("If coded correctly, this should run")
         checkFile(args.file)
+        print()
+        #parseLevelCheck(args.file)
+        testLvlString = parseLevelCheck(args.file)
+        testLvlString = int(testLvlString[18:20])
+        print(testLvlString)
+        #parseEnemyCheck(args.file)
+        testEnmString = parseEnemyCheck(args.file)
+        print(testEnmString)
+        parseBossCheck(args.file)
+        print()
+        print("Story file check complete.")
+        print("Enter char file (ie. format.txt):")
+        charFileCheck = input()
+        args.file = f"finalproject\\charFiles\\{charFileCheck}"
+        print()
+        parseCharCheck(args.file)
+        print()
+        print("All checks completed.")
+        print("Would you like to begin the game? (y/n)")
+        answer = input()
+        if answer == "y":
+            print("Begin program")
+        else:
+            print("Program cancelled; re-enter everything to begin playing")
+        
 
 def checkFile(path):
     try:
