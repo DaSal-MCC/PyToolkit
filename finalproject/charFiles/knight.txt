@@ -1,0 +1,1 @@
+(Knight) 500 HP, 50 Attack, Support - None

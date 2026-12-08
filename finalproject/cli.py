@@ -4,6 +4,12 @@
 import argparse
 from .storycheck import (parseLevelCheck, parseEnemyCheck, parseBossCheck)
 from .charactercheck import (parseCharCheck)
+from .playgame import (play)
+
+warrior1 = []
+warrior2 = []
+warrior3 = []
+warrior4 = []
 
 def build_parser():
     parser = argparse.ArgumentParser(description="Begin Game Program")
@@ -24,27 +30,53 @@ def main():
     if args.command == "analyze":
         checkFile(args.file)
         print()
-        #parseLevelCheck(args.file)
-        testLvlString = parseLevelCheck(args.file)
-        testLvlString = int(testLvlString[18:20])
-        print(testLvlString)
-        #parseEnemyCheck(args.file)
-        testEnmString = parseEnemyCheck(args.file)
-        print(testEnmString)
-        parseBossCheck(args.file)
+
+        levels = parseLevelCheck(args.file)
+        levels = int(levels[18:20])
+        print(levels)
+
+        enemy = parseEnemyCheck(args.file)
+        print(enemy)
+
+        finalboss = parseBossCheck(args.file)
+        print(finalboss)
+
         print()
         print("Story file check complete.")
-        print("Enter char file (ie. format.txt):")
+        print("Time to prepare your party! You can have up to 4 warriors.")
+        
+        print("Enter char file for first warrior (ie. format.txt):")
         charFileCheck = input()
         args.file = f"finalproject\\charFiles\\{charFileCheck}"
+        warrior1 = parseCharCheck(args.file)
+
+        print("Enter char file for second warrior (ie. format.txt):")
+        charFileCheck = input()
+        args.file = f"finalproject\\charFiles\\{charFileCheck}"
+        warrior2 = parseCharCheck(args.file)
+
+        print("Enter char file for third warrior (ie. format.txt):")
+        charFileCheck = input()
+        args.file = f"finalproject\\charFiles\\{charFileCheck}"
+        warrior3 = parseCharCheck(args.file)
+
+        print("Enter char file for fourth warrior (ie. format.txt):")
+        charFileCheck = input()
+        args.file = f"finalproject\\charFiles\\{charFileCheck}"
+        warrior4 = parseCharCheck(args.file)
+
         print()
-        parseCharCheck(args.file)
+        print("These are your warriors:")
+        print(warrior1)
+        print(warrior2)
+        print(warrior3)
+        print(warrior4)
         print()
         print("All checks completed.")
         print("Would you like to begin the game? (y/n)")
         answer = input()
         if answer == "y":
-            print("Begin program")
+            play(warrior1, warrior2, warrior3, warrior4, levels, enemy, finalboss)
         else:
             print("Program cancelled; re-enter everything to begin playing")
         

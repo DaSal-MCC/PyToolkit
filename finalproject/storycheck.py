@@ -26,8 +26,6 @@ def parseLevelCheck (file):
         print("Error: Could not find file or file does not exist")
 
 def parseEnemyCheck (file):
-    enemyList = []
-
     try: #taken from safe_read()
         with open(file, encoding="utf-8") as f:
             for text in f:
@@ -55,7 +53,7 @@ def parseEnemyCheck (file):
                     df = df + 8
                     attackD = int(str(m.groupdict())[df:df + 2])
 
-                    enemyList.append([name, hp, attackN, attackD])
+                    enemyList = [name, hp, attackN, attackD]
 
                     return enemyList
                 print(m.groupdict()) if m else print#("None")
@@ -70,6 +68,40 @@ def parseBossCheck (file):
                 m = bossStats.match(text)
                 if m:
                     print("Text line found")
+
+                    nf = str(m.groupdict()).index("[B]")
+                    nl = str(m.groupdict()).index("-")
+                    nf = nf + 4
+                    nl = nl - 1
+                    name = (str(m.groupdict())[nf:nl])
+                    
+                    af = str(m.groupdict()).index("HP:")
+                    al = str(m.groupdict()).index(" - Attack:")
+                    af = af + 4
+                    hp = int(str(m.groupdict())[af:al])
+                    
+                    atf = str(m.groupdict()).index("Attack:")
+                    atl = str(m.groupdict()).index(" - Damage:")
+                    atf = atf + 8
+                    attackN = (str(m.groupdict())[atf:atl])
+                    
+                    df = str(m.groupdict()).index("Damage:")
+                    dl = str(m.groupdict()).index(" - Support:")
+                    df = df + 8
+                    attackD = int(str(m.groupdict())[df:dl])
+
+                    sf = str(m.groupdict()).index("Support:")
+                    sl = str(m.groupdict()).index(" - Amount:")
+                    sf = sf + 9
+                    supportN = (str(m.groupdict())[sf:sl])
+
+                    saf = str(m.groupdict()).index("Amount:")
+                    saf = saf + 8
+                    supportA = int(str(m.groupdict())[saf:saf + 2])
+                    
+                    bossList = [name, hp, attackN, attackD, supportN, supportA]
+                    
+                    return bossList
                 print(m.groupdict()) if m else print#("None")
             print("End of boss check")
     except FileNotFoundError:

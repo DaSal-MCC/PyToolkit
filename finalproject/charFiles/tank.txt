@@ -1,0 +1,1 @@
+(Tank) 1000 HP, 40 Attack, Support - None
