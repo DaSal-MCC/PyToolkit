@@ -12,20 +12,23 @@ bossStats = re.compile(
     r"(?P<Boss>\[B\] (\w+) - HP: (\d+) - Attack: (\w+) - Damage: (\d+) - Support: (\w+) - Amount: (\d+))"
 )
 
-def parseLevelCheck (file):
+def parseLevelCheck (file: str) -> str:
+    """Parses a file for the text line stating the amount of levels using the compiler above, 
+    and returns a string based on whether it was found."""
     try: #taken from safe_read()
         with open(file, encoding="utf-8") as f:
             for text in f:
                 m = storyLevels.match(text)
                 if m:
                     print("Text line found")
-                print(m.groupdict()) if m else print#("None")
-                return str(m.groupdict())
-            print("End of level check")
+                return str(m.groupdict()) if m else print("Check failed: Line not found")
+            print("Level check passed")
     except FileNotFoundError:
-        print("Error: Could not find file or file does not exist")
+        print("Error: Could not find file or text line. Check failed")
 
-def parseEnemyCheck (file):
+def parseEnemyCheck (file: str) -> list:
+    """Parses a file for the text line stating the enemy stats using the compiler above, 
+    and returns either a list of enemy stats or a string stating the line wasn't found."""
     try: #taken from safe_read()
         with open(file, encoding="utf-8") as f:
             for text in f:
@@ -56,12 +59,14 @@ def parseEnemyCheck (file):
                     enemyList = [name, hp, attackN, attackD]
 
                     return enemyList
-                print(m.groupdict()) if m else print#("None")
-            print("End of enemy check")
+                print(m.groupdict()) if m else print ("Check failed: Line not found")
+            print("Enemy check passed")
     except FileNotFoundError:
-        print("Error: Could not find file or file does not exist")
+        print("Error: Could not find file or text line. Check failed")
 
-def parseBossCheck (file):
+def parseBossCheck (file: str) -> list:
+    """Parses a file for the text line stating the boss stats using the compiler above, 
+    and returns either a list of the boss's stats or a string stating the line wasn't found."""
     try: #taken from safe_read()
         with open(file, encoding="utf-8") as f:
             for text in f:
@@ -102,7 +107,7 @@ def parseBossCheck (file):
                     bossList = [name, hp, attackN, attackD, supportN, supportA]
                     
                     return bossList
-                print(m.groupdict()) if m else print#("None")
-            print("End of boss check")
+                print(m.groupdict()) if m else print
+            print("Boss check passed")
     except FileNotFoundError:
-        print("Error: Could not find file or file does not exist")
+        print("Error: Could not find file or text line. Check failed")

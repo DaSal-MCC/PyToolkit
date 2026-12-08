@@ -1,7 +1,9 @@
 import random
 import time
 
-def play(w1, w2, w3, w4, lv, en, boss):
+def play(w1: list, w2: list, w3: list, w4: list, lv: int, en: list, boss: list) -> str:
+        """The main game, featuring turn-based combat and custom characters. Regardless of the 
+        outcome, the result will always be a string stating to play again on a different terminal."""
         
         if w1 == None:
                 w1 = ["[Nobody/Downed]"]
