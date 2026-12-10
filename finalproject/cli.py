@@ -41,10 +41,6 @@ def main():
     input from the user."""
     args = build_parser().parse_args()
 
-    modCall = partial(loadFunc, funcVal = args.file)
-
-    charCall = partial(loadFunc, name = "charCheck")
-
     if args.command == "intro":
         print("Welcome to the Custom Python RPG game maker!")
         print()
@@ -68,6 +64,11 @@ def main():
         print("Start by using the check commands to confirm the files are the correct format.")
         print("If the file's contents aren't displaying, the checks most likely have failed.")
         print("Once you have working files, use analyze with the verified files to start the game!")
+        return
+
+    modCall = partial(loadFunc, funcVal = args.file)
+        
+    charCall = partial(loadFunc, name = "charCheck")
 
     if args.command == "checkStory":
         print(modCall("levelCheck"))
@@ -133,7 +134,7 @@ def main():
 
             print()
             print("These are your warriors:")
-            print("(Indexed as Name[[Name, HP, Damage, Support]]")
+            print("(Indexed as Name[[Name, HP, Damage, Support]])")
             print()
             for key, group in groupby(heroList, key=lambda x: x[0]):
                     print(key, list(group))
