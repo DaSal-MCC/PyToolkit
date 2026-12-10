@@ -2,15 +2,16 @@
 # commands to get started.
 
 #python -m finalproject.cli intro
+#python -m finalproject.cli checkStory -f finalproject\storyFiles\format.txt
+#python -m finalproject.cli checkCharacter -f finalproject\charFiles\knight.txt
 #python -m finalproject.cli analyze -f finalproject\storyFiles\format.txt
 
 import argparse
 import time
 import importlib
 from functools import partial
-# from .storycheck import (parseLevelCheck, parseEnemyCheck, parseBossCheck)
-# from .charactercheck import (parseCharCheck)
 from .playgame import (play)
+from itertools import groupby
 
 def loadFunc(name: str, funcVal: str) -> list:
     """The main importlib function used to call any of the modules from the stats folder."""
@@ -69,19 +70,15 @@ def main():
         print("Once you have working files, use analyze with the verified files to start the game!")
 
     if args.command == "checkStory":
-        #print(parseLevelCheck(args.file))
         print(modCall("levelCheck"))
         print()
-        #print(parseEnemyCheck(args.file))
         print(modCall("enemyCheck"))
         print()
-        #print(parseBossCheck(args.file))
         print(modCall("bossCheck"))
         print()
         print("Check the results. If one or more checks failed, check the file format and try again.")
 
     if args.command == "checkCharacter":
-        #print(parseCharCheck(args.file))
         print(modCall("charCheck"))
         print()
         print("Check the results. If the check failed, check the file format and try again.")
@@ -94,20 +91,15 @@ def main():
                 return
             print()
 
-            #levels = parseLevelCheck(args.file)
             levels = modCall("levelCheck")
             levels = int(levels[18:20])
             print(levels)
 
-            #enemy = parseEnemyCheck(args.file)
             enemy = modCall("enemyCheck")
             print(enemy)
 
-            #finalboss = parseBossCheck(args.file)
             finalboss = modCall("bossCheck")
             print(finalboss)
-
-            
 
             print()
             print("Story file check complete.")
@@ -116,34 +108,37 @@ def main():
             print("Enter char file for first warrior (ie. format.txt):")
             charFileCheck = input()
             args.file = f"finalproject\\charFiles\\{charFileCheck}"
-            #warrior1 = parseCharCheck(args.file)
+
             warrior1 = charCall(funcVal = args.file)
 
             print("Enter char file for second warrior (ie. format.txt):")
             charFileCheck = input()
             args.file = f"finalproject\\charFiles\\{charFileCheck}"
-            #warrior2 = parseCharCheck(args.file)
+
             warrior2 = charCall(funcVal = args.file)
 
             print("Enter char file for third warrior (ie. format.txt):")
             charFileCheck = input()
             args.file = f"finalproject\\charFiles\\{charFileCheck}"
-            #warrior3 = parseCharCheck(args.file)
+
             warrior3 = charCall(funcVal = args.file)
 
             print("Enter char file for fourth warrior (ie. format.txt):")
             charFileCheck = input()
             args.file = f"finalproject\\charFiles\\{charFileCheck}"
-            #warrior4 = parseCharCheck(args.file)
+
             warrior4 = charCall(funcVal = args.file)
+
+            heroList = [warrior1, warrior2, warrior3, warrior4]
 
             print()
             print("These are your warriors:")
-            print(warrior1)
-            print(warrior2)
-            print(warrior3)
-            print(warrior4)
+            print("(Indexed as Name[[Name, HP, Damage, Support]]")
             print()
+            for key, group in groupby(heroList, key=lambda x: x[0]):
+                    print(key, list(group))
+            print()
+
         except:
             print("One or more checks failed, or an error occured. Check the files you entered and try again.")
             return

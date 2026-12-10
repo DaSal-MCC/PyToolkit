@@ -1,5 +1,9 @@
+#The main game module. After inputting all the data in the main cli, the game is played here.
+
 import random
 import time
+from collections import Counter
+from io import StringIO
 
 def play(w1: list, w2: list, w3: list, w4: list, lv: int, en: list, boss: list) -> str:
         """The main game, featuring turn-based combat and custom characters. Regardless of the 
@@ -24,10 +28,12 @@ def play(w1: list, w2: list, w3: list, w4: list, lv: int, en: list, boss: list) 
         while (i < lv):
                 enemyAmt = random.randint(1, 3)
                 enemyList = []
+                enemyCount = []
                 
                 e = 0
                 while (e < enemyAmt):
                         enemyList.append(en.copy())
+                        enemyCount.append(en[0])
                         e = e + 1
 
                 print(f"Level {i}")
@@ -35,11 +41,13 @@ def play(w1: list, w2: list, w3: list, w4: list, lv: int, en: list, boss: list) 
                 time.sleep(1)
                 print("Enemies have appeared!")
 
-                e = 1
-                while (e <= len(enemyList)):
-                        print(f"{e}. {enemyList[e - 1][0]} - {enemyList[e - 1][1]} HP")
-                        e = e + 1
-                print()
+                # e = 1
+                # while (e <= len(enemyList)):
+                #         print(f"{e}. {enemyList[e - 1][0]} - {enemyList[e - 1][1]} HP")
+                #         e = e + 1
+                # print()
+                print(enCountOrganize(Counter(enemyCount)))
+
                 heroTurn = True
 
                 while (len(enemyList) != 0):
@@ -597,6 +605,20 @@ def play(w1: list, w2: list, w3: list, w4: list, lv: int, en: list, boss: list) 
                                                                 time.sleep(3)
                                                                 print(f"Reached level {i} out of {lv}")
                                                                 print("Cleared dungeon!")
+
+                                                                stream = StringIO("Remaining warriors: ")
+                                                                stream.seek(0, 2)
+
+                                                                heroList = [w1, w2, w3, w4]
+                                                                h = 0
+                                                                while h < len(heroList):
+                                                                        if heroList[h][0] != "[Nobody/Downed]":
+                                                                                stream.write(f"<{heroList[h][0]}, {heroList[h][1]} HP> ")
+                                                                        h = h + 1
+                                                                stream.seek(0)
+                                                                print(stream.readlines())
+                                                                stream.close()
+
                                                                 time.sleep(1)
                                                                 print()
                                                                 print("Start a new terminal to play again!")
@@ -689,6 +711,20 @@ def play(w1: list, w2: list, w3: list, w4: list, lv: int, en: list, boss: list) 
                                                                 time.sleep(3)
                                                                 print(f"Reached level {i} out of {lv}")
                                                                 print("Cleared dungeon!")
+
+                                                                stream = StringIO("Remaining warriors: ")
+                                                                stream.seek(0, 2)
+                                                                
+                                                                heroList = [w1, w2, w3, w4]
+                                                                h = 0
+                                                                while h < len(heroList):
+                                                                        if heroList[h][0] != "[Nobody/Downed]":
+                                                                                stream.write(f"<{heroList[h][0]}, {heroList[h][1]} HP> ")
+                                                                        h = h + 1
+                                                                stream.seek(0)
+                                                                print(stream.readlines())
+                                                                stream.close()
+
                                                                 time.sleep(1)
                                                                 print()
                                                                 print("Start a new terminal to play again!")
@@ -780,6 +816,20 @@ def play(w1: list, w2: list, w3: list, w4: list, lv: int, en: list, boss: list) 
                                                                 time.sleep(3)
                                                                 print(f"Reached level {i} out of {lv}")
                                                                 print("Cleared dungeon!")
+
+                                                                stream = StringIO("Remaining warriors: ")
+                                                                stream.seek(0, 2)
+                                                                
+                                                                heroList = [w1, w2, w3, w4]
+                                                                h = 0
+                                                                while h < len(heroList):
+                                                                        if heroList[h][0] != "[Nobody/Downed]":
+                                                                                stream.write(f"<{heroList[h][0]}, {heroList[h][1]} HP> ")
+                                                                        h = h + 1
+                                                                stream.seek(0)
+                                                                print(stream.readlines())
+                                                                stream.close()
+
                                                                 time.sleep(1)
                                                                 print()
                                                                 print("Start a new terminal to play again!")
@@ -871,6 +921,20 @@ def play(w1: list, w2: list, w3: list, w4: list, lv: int, en: list, boss: list) 
                                                                 time.sleep(3)
                                                                 print(f"Reached level {i} out of {lv}")
                                                                 print("Cleared dungeon!")
+
+                                                                stream = StringIO("Remaining warriors: ")
+                                                                stream.seek(0, 2)
+                                                                
+                                                                heroList = [w1, w2, w3, w4]
+                                                                h = 0
+                                                                while h < len(heroList):
+                                                                        if heroList[h][0] != "[Nobody/Downed]":
+                                                                                stream.write(f"<{heroList[h][0]}, {heroList[h][1]} HP> ")
+                                                                        h = h + 1
+                                                                stream.seek(0)
+                                                                print(stream.readlines())
+                                                                stream.close()
+
                                                                 time.sleep(1)
                                                                 print()
                                                                 print("Start a new terminal to play again!")
@@ -973,3 +1037,12 @@ def play(w1: list, w2: list, w3: list, w4: list, lv: int, en: list, boss: list) 
                                 boss[1] = boss[1] + boss[5]
                                 print(f"{boss[0]} healed for {boss[5]} HP!")
                         heroTurn = True
+
+def enCountOrganize(countSkim: str) -> str:
+        """This function removes the access text from the counter line in the above code and displays only the amount of enemies."""
+        begin = str(countSkim).index("{")
+        end = str(countSkim).index("}")
+
+        begin = begin + 1
+
+        return str(countSkim)[begin:end]
